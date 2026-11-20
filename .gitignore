@@ -10,3 +10,4 @@ coverage
 !.env.example
 
 pnpm-debug.log*
+.pnpm-store

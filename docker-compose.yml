@@ -1,0 +1,50 @@
+services:
+  mongo:
+    image: mongo:8
+    ports:
+      - 27017:27017
+    volumes:
+      - weddy_mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    profiles: ['full']
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/weddy
+      API_PORT: '4001'
+    ports:
+      - '4001:4001'
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  admin:
+    profiles: ['full']
+    build:
+      context: .
+      dockerfile: docker/admin.Dockerfile
+    ports:
+      - '5173:5173'
+    depends_on:
+      - api
+
+  nginx:
+    profiles: ['full']
+    image: nginx:1.27-alpine
+    ports:
+      - '4000:80'
+    volumes:
+      - ./docker/nginx.dev.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+      - admin
+
+volumes:
+  weddy_mongo_data:
