@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/.turbo
+**/coverage
+**/*.tsbuildinfo
+**/.DS_Store
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.github
+.husky
+.pnpm-store
+.vscode

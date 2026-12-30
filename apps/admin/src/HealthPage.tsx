@@ -8,7 +8,6 @@ const HealthPage = () => {
     queryFn: async () => {
       const response = await fetch('/api/health');
       const body: unknown = await response.json();
-      console.log(body);
       return healthResponseSchema.parse(body);
     },
   });
@@ -20,7 +19,6 @@ const HealthPage = () => {
   if (health.isError) {
     return <Alert severity="error">Error fetching health</Alert>;
   }
-  console.log(health.data);
   return (
     <Stack spacing={2} sx={{ p: 4 }}>
       <Typography variant="h5">Weddy</Typography>
