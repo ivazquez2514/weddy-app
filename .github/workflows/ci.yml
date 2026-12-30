@@ -17,7 +17,7 @@ jobs:
         with:
           cache: true
 
-      - uses: pnpm/action-install@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
 
